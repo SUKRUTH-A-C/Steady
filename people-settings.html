@@ -1,0 +1,190 @@
+<!doctype html>
+<!--
+  ==============================================================
+   STEADY  |  people-settings.html
+   PAGE: PEOPLE SETTINGS
+
+   What this page does:
+       Add or edit the favourite people shown on the home screen.
+
+   How it works:
+       - The layout below (header, intro text, phone frame) is the
+         same on every Steady page.
+       - <body data-page="people-settings"> tells js/script.js which screen
+         to draw inside the phone (inside <div id="app">).
+       - Styles come from css/style.css, behaviour from js/script.js.
+  ==============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#e8e3f1">
+  <meta name="description" content="Steady: a glass-style launcher UI demo with guided calibration, generous touch controls and personal preferences.">
+  <title>Steady — Your people</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <!-- ======= ALL THE STYLES are in css/style.css ======= -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<!-- data-page = which screen this file shows (see the comment at the top) -->
+<body data-page="people-settings">
+
+  <!-- ============================================================
+       BACKGROUND GLOW
+       Two soft blurred circles that sit behind everything.
+       ============================================================ -->
+  <div class="ambient one"></div>
+  <div class="ambient two"></div>
+
+
+  <!-- ============================================================
+       SITE HEADER
+       The "steady." logo on the left and a small tag on the right.
+       ============================================================ -->
+  <header class="site-header">
+    <a class="wordmark" href="./"><span>≈</span> steady.</a>
+    <span class="prototype-tag">● &nbsp; INTERACTIVE UI CONCEPT</span>
+  </header>
+
+
+  <!-- ============================================================
+       MAIN AREA
+       Two columns on a big screen:
+         1. the intro text on the left
+         2. the phone mock-up on the right
+       ============================================================ -->
+  <main class="experience">
+
+    <!-- ---------- LEFT SIDE: introduction text ---------- -->
+    <section class="intro">
+      <span class="eyebrow">A LITTLE MORE EASE</span>
+      <h1>Your phone.<br>At <em>your</em> pace.</h1>
+      <p class="intro-copy">More room to tap. Less to think about.<br>A calmer home for your everyday.</p>
+      <div class="intro-detail">Designed around you,<br>one comfortable touch at a time.</div>
+
+      <!-- Three small "pill" labels -->
+      <div class="feature-chips">
+        <span>Generous touch targets</span>
+        <span>Familiar, fixed layouts</span>
+        <span>Controls sized to your touch</span>
+      </div>
+
+      <!-- Friendly hint box. The JavaScript changes the text inside #guide-copy. -->
+      <div class="desktop-guide">
+        <span>✧</span>
+        <p id="guide-copy">Start with a few gentle taps.<br>There’s no timer. Take your time.</p>
+      </div>
+    </section>
+
+
+    <!-- ---------- RIGHT SIDE: the phone mock-up ---------- -->
+    <section class="phone-wrap" aria-label="Interactive launcher prototype">
+      <div class="phone">
+
+        <!-- The little camera hole at the top of the screen -->
+        <div class="camera-cutout" aria-hidden="true"></div>
+
+        <!-- Fake phone status bar: clock on the left, signal / wifi / battery on the right -->
+        <div class="status-bar" aria-hidden="true">
+          <span id="status-time"></span>
+          <span class="status-icons">▂▄▆ <svg viewBox="0 0 24 16"><path d="M2 5q10-8 20 0M6 9q6-5 12 0M10 13q2-2 4 0"/></svg><svg viewBox="0 0 27 14"><rect x="1" y="1" width="22" height="12" rx="3"/><path d="M26 5v4"/><rect x="4" y="4" width="16" height="6" rx="1" fill="currentColor" stroke="none"/></svg></span>
+        </div>
+
+        <!--
+          THE APP SCREEN
+          script.js fills this box with every screen (calibration, home, settings ...).
+          The content below is only a fallback message. It is shown if JavaScript
+          is blocked, and script.js replaces it as soon as it starts.
+        -->
+        <div id="app" class="app">
+          <div class="page">
+            <div class="mini-brand"><span class="mini-word">steady.</span><span class="small-badge">OFFLINE EDITION</span></div>
+            <h2>Opening your launcher…</h2>
+            <p class="subtext">If this message stays on screen, this viewer may be blocking JavaScript.</p>
+            <div class="glass demo-card">
+              <h3>Open in a web browser</h3>
+              <p>Save this HTML file, then open it using a browser. A document preview may show the design without running the buttons.</p>
+              <p>On a laptop, open the downloaded file with Chrome, Edge or Firefox. You can also open the online preview on your phone.</p>
+            </div>
+            <a class="primary" href="https://steady-touch-launcher.sukruth-a-chinnur01.chatgpt.site" style="text-decoration:none">Open online preview →</a>
+            <p class="micro-note">The online preview requires your ChatGPT sign-in.</p>
+          </div>
+        </div>
+
+        <!-- The thin bar at the bottom of the phone (like a home indicator) -->
+        <div class="gesture-bar" aria-hidden="true"></div>
+      </div>
+
+      <p class="device-caption">A softer touch. A familiar world.</p>
+    </section>
+  </main>
+
+
+  <!-- ============================================================
+       SITE FOOTER
+       A short line of text and the button that opens the "About" popup.
+       ============================================================ -->
+  <footer class="site-footer">
+    <span>Made for a more comfortable everyday.</span>
+    <button id="about-button">About this prototype ↗</button>
+  </footer>
+
+
+  <!-- ============================================================
+       POP-UP WINDOW (the "About" box)
+       A <dialog> is a built-in popup. script.js opens and closes it
+       and puts the message into #dialog-content.
+       ============================================================ -->
+  <dialog id="dialog">
+    <div id="dialog-content"></div>
+    <button class="primary" id="close-dialog">Got it</button>
+  </dialog>
+
+
+  <!-- ============================================================
+       TOAST
+       A small message that slides up for a moment (e.g. "Saved").
+       role="status" lets screen readers announce it.
+       ============================================================ -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+
+  <!-- ============================================================
+       UNDO BAR
+       Slides in after you change something. "Undo" puts things back.
+       It is hidden until script.js shows it. script.js fills in #undo-message.
+       ============================================================ -->
+  <aside id="undo-bar" class="undo-bar" hidden><span id="undo-message" role="status"></span><button class="primary" data-action="undo" data-easy="true">Undo</button><button class="secondary" data-action="dismiss-undo" data-easy="true">Dismiss</button></aside>
+
+
+  <!-- ============================================================
+       "LISTENING…" BAR
+       Shown while the microphone is listening for a voice command.
+       Hidden the rest of the time.
+       ============================================================ -->
+  <aside id="voice-indicator" class="voice-indicator" hidden><span role="status">Listening…</span><button class="secondary" data-action="stop-voice" data-easy="true">Stop microphone</button></aside>
+
+
+  <!-- ============================================================
+       ON-SCREEN SCROLL BUTTONS  (the "Up" and "Down" buttons)
+       Big see-through buttons that scroll the page one step per tap,
+       so you do not need to swipe. Turn them on in:
+         Settings > Scroll without swiping > On-screen scroll buttons
+       Hidden until that setting is on. script.js places them on the left or
+       right and at the chosen height, and does the scrolling.
+       The two buttons are written on one line on purpose, so no extra
+       gap appears between them.
+       ============================================================ -->
+  <nav id="scroll-assist" class="scroll-assist" aria-label="Scroll screen without swiping" hidden><button type="button" data-scroll-direction="-1" aria-label="Scroll up" title="Scroll up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span>Up</span></button><button type="button" data-scroll-direction="1" aria-label="Scroll down" title="Scroll down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/></svg><span>Down</span></button></nav>
+
+
+  <!-- ============================================================
+       THE JAVASCRIPT
+       "defer" = wait until the page has loaded, then run script.js.
+       script.js lives in the js folder.
+       ============================================================ -->
+  <script src="js/script.js" defer></script>
+
+</body>
+</html>
